@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero & About Me  -->
+<section id="about" class="section">
+    <div class="hero">
+        <h1>{{ profile.post_title|default:"Ben" }}</h1>
+        <p class="headline">{{ profile.headline|default:"Software Engineer" }}</p>
+        <p class="bio">{{ profile.post_content|default:"Welcome to my minimalist web resume." }}</p>
+    </div>
+
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+        {% for item in experiences %}
+            <div class="card">
+                <div class="card-header">
+                    <h3>{{ item.post_title }}</h3>
+                    {% if item.date_range %}
+                        <span class="badge">{{ item.date_range }}</span>
+                    {% endif %}
+                </div>
+                {% if item.organization %}
+                    <p class="org">{{ item.organization }}</p>
+                {% endif %}
+                <p>{{ item.post_content }}</p>
+            </div>
+        {% empty %}
+            <p>No experience entries published yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Hobbies Section -->
+<section id="hobbies" class="section">
+    <h2 class="section-title">Hobbies & Interests</h2>
+    <div class="grid">
+        {% for hobby in hobbies %}
+            <div class="card hobby-card">
+                {% if hobby.tag %}
+                    <span class="tag">{{ hobby.tag }}</span>
+                {% endif %}
+                <h3>{{ hobby.post_title }}</h3>
+                <p>{{ hobby.post_content }}</p>
+            </div>
+        {% empty %}
+            <p>No hobbies published yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-info">
+        <p>Feel free to connect with me on social platforms for opportunities, collaborations, or a chat about shared hobbies.</p>
+        <div class="social-links">
+            {% for link in links %}
+                <a href="{{ link.url }}" target="_blank" rel="_blank">{{ link.link_title }}</a>
+            {% empty %}
+                <p>No social links available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
