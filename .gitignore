@@ -421,6 +421,7 @@ FodyWeavers.xsd
 #*.lscache
 
 # Python stuff
+*.fcgi
 venv/
 __pycache__/
 *.py[cod]
