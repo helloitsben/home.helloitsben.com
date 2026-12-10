@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS site_posts (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_type_status (post_type, post_status, menu_order)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- 2. Create WordPress-style Key-Value Metadata Table
 -- Stores custom fields like 'headline', 'email', 'organization', 'date_range', 'tag', etc.
@@ -24,14 +24,14 @@ CREATE TABLE IF NOT EXISTS site_postmeta (
     INDEX idx_meta_key (meta_key(191)),
     CONSTRAINT fk_postmeta_post FOREIGN KEY (post_id) 
         REFERENCES site_posts(ID) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- 3. Create a table for saved URLs
 CREATE TABLE IF NOT EXISTS links (
     link_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     link_title VARCHAR(255) NOT NULL,
     url VARCHAR(2048) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- 4. Stored Procedures to Retrieve Data
 DELIMITER $$
