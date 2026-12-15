@@ -208,3 +208,11 @@ h1 {
         font-size: 2rem;
     }
 }
+
+/* Image stuff */
+.img-left {
+  float: left;
+  margin: 0 16px 12px 0; /* top, right, bottom, left */
+  max-width: 240px;
+  height: auto;
+}
