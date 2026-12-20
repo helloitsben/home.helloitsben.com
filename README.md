@@ -1,8 +1,8 @@
 # home.helloitsben.com
 A little home for my homepage...
 
-##v2027.1 Kick off overview
+## v2027.1 Kick off overview
 My shared hosting provider dropped support for Python Web Apps to push customers to their higher paid VPS tier where these web apps can run for longer than 60 seconds. I am porting this from Python to a [React](https://react.dev/) based SPA pointing to the newly created [api.helloitsben](https://github.com/helloitsben/api.helloitsben.com) project.
 
-##v2026.12
+## v2026.12
 This python version was archived.
