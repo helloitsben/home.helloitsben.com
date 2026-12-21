@@ -1,13 +1,21 @@
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import { About } from "~/sections/about";
+import { Contact } from "~/sections/contact";
+import { Hobby } from "~/sections/hobby";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: "Hello, it's Ben!" },
+    { name: "description", content: "Welcome to my little home on the web." },
   ];
 }
 
 export default function Home() {
-  return <Welcome />;
-}
+  return (
+    <>
+      <About />
+      <Hobby />
+      <Contact />
+    </>
+  );
+} 
