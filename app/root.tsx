@@ -8,7 +8,6 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
-import "./app.css";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -21,7 +20,33 @@ export const links: Route.LinksFunction = () => [
     rel: "stylesheet",
     href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
   },
+  { rel: "stylesheet",
+    href: "https://s.helloitsben.com/css/home.helloitsben.css"
+  },
+  {
+    rel: "icon",
+    type: "image/x-icon",
+    href: "https://s.helloitsben.com/img/favicon.ico"
+  },
+  {
+    rel: "apple-touch-icon",
+    sizes: "180x180",
+    href: "https://s.helloitsben.com/img/apple-touch-icon.png"
+  },
+  {
+    rel: "icon",
+    type: "image/png",
+    sizes: "32x32",
+    href: "https://s.helloitsben.com/img/favicon-32x32.png"
+  },
+  {
+    rel: "icon",
+    type: "image/png",
+    sizes: "16x16",
+    href: "https://s.helloitsben.com/img/favicon-16x16.png"
+  }
 ];
+
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -33,10 +58,28 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
+       <header className="navbar">
+        <div className="container nav-content">
+            <a href="#" className="brand">Hello, it's Ben!</a>
+            <nav>
+                <a href="#about">About Me</a>
+                <a href="#hobbies">Hobbies</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+   <main className="container">
         {children}
-        <ScrollRestoration />
+    </main>
+
+    <footer className="footer">
+        <div className="container">
+            <p>&copy; {new Date().getFullYear()} Ben. Built with coffee while cats ran around the office.</p>
+        </div>
+    </footer>
+            <ScrollRestoration />
         <Scripts />
-      </body>
+</body>
     </html>
   );
 }
